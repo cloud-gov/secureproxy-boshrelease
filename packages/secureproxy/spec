@@ -1,7 +1,7 @@
 ---
 name: secureproxy
 files:
-- pcre-10*
+- pcre2-10*
 - openresty-1*
 - lua-libcidr-ffi/lib/libcidr-ffi.lua
 - tic/tic.lua
