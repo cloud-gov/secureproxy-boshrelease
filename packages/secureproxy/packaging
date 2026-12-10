@@ -1,49 +1,23 @@
 set -e -x
 
-echo "Extracting pcre..."
+echo "Extracting pcre2..."
 PCRE_TARGET=$(mktemp -d)
-tar xzvf pcre-8* -C ${PCRE_TARGET}
+tar xzvf pcre2-10* -C "${PCRE_TARGET}"
 
 echo "Extracting nginx..."
 OPENRESTY_TARGET=$(mktemp -d)
-tar xzvf openresty-1* -C ${OPENRESTY_TARGET}
+tar xzvf openresty-1* -C "${OPENRESTY_TARGET}"
 
 codename=$(lsb_release -sc)
 case "$codename" in
-xenial)
-  echo "Running $codename packaging script"
-  (
-  echo "Building nginx..."
-  pushd ${OPENRESTY_TARGET}/openresty*
-    ./configure \
-      --prefix=${BOSH_INSTALL_TARGET} \
-      --with-pcre=${PCRE_TARGET}/pcre*
-    make
-    make install
-  popd
-  )
-  ;;
-bionic)
-  echo "Running $codename packaging script"
-  (
-  echo "Building nginx..."
-  pushd ${OPENRESTY_TARGET}/openresty*
-    ./configure \
-      --prefix=${BOSH_INSTALL_TARGET} \
-      --with-pcre \
-      --with-pcre-jit
-    make
-    make install
-  popd  )
-  ;;
 jammy)
   echo "Running $codename packaging script"
   (
   echo "Building nginx..."
-  pushd ${OPENRESTY_TARGET}/openresty*
+  pushd "${OPENRESTY_TARGET}/openresty*"
     ./configure \
-      --prefix=${BOSH_INSTALL_TARGET} \
-      --with-pcre=${PCRE_TARGET}/pcre* \
+      --prefix="${BOSH_INSTALL_TARGET}" \
+      --with-pcre="${PCRE_TARGET}/pcre2*" \
       --with-pcre-jit
     make
     make install
@@ -53,10 +27,10 @@ noble)
   echo "Running $codename packaging script"
   (
   echo "Building nginx..."
-  pushd ${OPENRESTY_TARGET}/openresty*
+  pushd "${OPENRESTY_TARGET}/openresty*"
     ./configure \
-      --prefix=${BOSH_INSTALL_TARGET} \
-      --with-pcre=${PCRE_TARGET}/pcre* \
+      --prefix="${BOSH_INSTALL_TARGET}" \
+      --with-pcre="${PCRE_TARGET}/pcre2*" \
       --with-pcre-jit
     make
     make install
@@ -72,7 +46,7 @@ esac
 
 echo "Adding libcidr-ffi..."
 # TODO: PR OPM to support installing modules from local sources
-cp lua-libcidr-ffi/lib/libcidr-ffi.lua ${BOSH_INSTALL_TARGET}/lualib/
+cp lua-libcidr-ffi/lib/libcidr-ffi.lua "${BOSH_INSTALL_TARGET}/lualib/"
 
 echo "Adding TIC..."
-cp tic/tic.lua ${BOSH_INSTALL_TARGET}/lualib
+cp tic/tic.lua "${BOSH_INSTALL_TARGET}/lualib"
