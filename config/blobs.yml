@@ -4,7 +4,9 @@ libcidr/libcidr-1.2.3.tar.xz:
   sha: 092bf19ff2b3b3765fc002710d2cd1842ae5baae
 openresty-1.31.9.1.tar.gz:
   size: 6767570
+  object_id: e6431016-a33d-465d-583e-8c7f0aa31f01
   sha: sha256:71d49935bdc186dafc1f4b0a8ba44dba1bf4abc8ca52d4621f2039ec8fdcc95f
 pcre2-10.49.tar.gz:
   size: 2880625
+  object_id: f5847158-3907-4e73-5e44-640074e4b9c0
   sha: sha256:929f0b20e62879252a15886b06c89f1edef61a363cbd5826fb041080a5e557ae
